@@ -3,6 +3,7 @@ import add from "./commands/add.ts";
 import summary from "./commands/summary.ts";
 import list from "./commands/list.ts";
 import update from "./commands/update.ts";
+import remove from "./commands/delete.ts";
 const program = new Command();
 
 // Set up the CLI commands and options
@@ -67,11 +68,20 @@ program
   .option("--description [string]", "update description")
   .option("--amount [number]", "update amount")
   .action((name, options) => {
-    
     let id = parseInt(name);
     let description = options.description;
     let amount = parseInt(options.amount);
     update(id, description, amount);
+  });
+
+// Define the 'delete' command with an 1 optional --id
+program
+  .command("delete")
+  .description("To delete specific expense")
+  .argument("<id>", "The expense ID")
+  .action((name) => {
+    let id = parseInt(name);
+    remove(id);
   });
 
 program.parse();
