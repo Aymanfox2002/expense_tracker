@@ -2,6 +2,7 @@ import { Command } from "commander";
 import add from "./commands/add.ts";
 import summary from "./commands/summary.ts";
 import list from "./commands/list.ts";
+import update from "./commands/update.ts";
 const program = new Command();
 
 // Set up the CLI commands and options
@@ -32,7 +33,6 @@ program
     add(description, amount);
   });
 
-
 // Define the 'list' command to view all expenses
 program
   .command("list")
@@ -41,7 +41,6 @@ program
     list();
   });
 
-  
 // Define the 'summary' command with an optional month parameter
 program
   .command("summary")
@@ -58,6 +57,21 @@ program
     }
 
     summary(month);
+  });
+
+// Define the 'update' command with an 2 optional --description and --amount
+program
+  .command("update")
+  .description("To update an expense or amount")
+  .argument("<id>", "The expense ID")
+  .option("--description [string]", "update description")
+  .option("--amount [number]", "update amount")
+  .action((name, options) => {
+    
+    let id = parseInt(name);
+    let description = options.description;
+    let amount = parseInt(options.amount);
+    update(id, description, amount);
   });
 
 program.parse();
